@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>हिंदी कुंडली जनरेटर</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="input-panel">
+        <div>
+          <p class="eyebrow">स्थानीय सर्वर गणना</p>
+          <h1>हिंदी कुंडली जनरेटर</h1>
+          <p class="lede">जन्म तिथि, समय और स्थान से निरयन लाहिड़ी कुंडली बनाएं।</p>
+        </div>
+
+        <form id="kundali-form" class="form">
+          <label>
+            नाम
+            <input id="name" name="name" required value="राहुल" />
+          </label>
+
+          <div class="grid-two">
+            <label>
+              जन्म तिथि
+              <input id="date" name="date" type="date" required value="1998-08-15" />
+            </label>
+            <label>
+              जन्म समय
+              <input id="time" name="time" type="time" required value="14:35" />
+            </label>
+          </div>
+
+          <label>
+            जन्म स्थान खोजें
+            <input id="place-search" autocomplete="off" placeholder="जैसे वाराणसी, दिल्ली, मुंबई" value="Varanasi" />
+          </label>
+          <div id="place-results" class="place-results"></div>
+
+          <div class="grid-three">
+            <label>
+              अक्षांश
+              <input id="lat" name="lat" required type="number" step="any" value="25.3176" />
+            </label>
+            <label>
+              देशांतर
+              <input id="lon" name="lon" required type="number" step="any" value="82.9739" />
+            </label>
+            <label>
+              टाइमजोन
+              <input id="timezone_offset" name="timezone_offset" required type="number" step="any" value="5.5" />
+            </label>
+          </div>
+
+          <label>
+            मासिक फलादेश वर्ष
+            <input id="forecast_year" name="forecast_year" required type="number" min="1900" max="2100" value="2026" />
+          </label>
+
+          <input id="place" name="place" type="hidden" value="Varanasi, Uttar Pradesh" />
+          <button type="submit">कुंडली बनाएं</button>
+          <p id="form-error" class="error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="result-panel">
+        <div class="result-header">
+          <div>
+            <p class="eyebrow">जन्म कुंडली</p>
+            <h2 id="result-name">राहुल</h2>
+          </div>
+          <div id="result-meta" class="meta"></div>
+        </div>
+
+        <div class="chart-layout">
+          <div class="chart-wrap">
+            <div id="chart" class="north-chart" aria-label="उत्तर भारतीय कुंडली चार्ट"></div>
+          </div>
+
+          <aside class="summary">
+            <dl>
+              <div><dt>लग्न</dt><dd id="lagna">-</dd></div>
+              <div><dt>राशि</dt><dd id="rashi">-</dd></div>
+              <div><dt>नक्षत्र</dt><dd id="nakshatra">-</dd></div>
+              <div><dt>अयनांश</dt><dd id="ayanamsa">-</dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="tables">
+          <section class="phaladesh">
+            <h3>फलादेश</h3>
+            <article>
+              <h4>सार</h4>
+              <p id="phaladesh-overview">-</p>
+            </article>
+            <article>
+              <h4>स्वास्थ्य</h4>
+              <p id="phaladesh-health">-</p>
+            </article>
+            <article>
+              <h4>धन</h4>
+              <p id="phaladesh-wealth">-</p>
+            </article>
+            <article>
+              <h4>विवाह</h4>
+              <p id="phaladesh-marriage">-</p>
+            </article>
+            <article>
+              <h4>दशा</h4>
+              <p id="phaladesh-dasha">-</p>
+            </article>
+            <article>
+              <h4>गोचर</h4>
+              <p id="phaladesh-gochar">-</p>
+            </article>
+            <article>
+              <h4>नवांश</h4>
+              <p id="phaladesh-navamsa">-</p>
+            </article>
+            <p id="phaladesh-disclaimer" class="note"></p>
+          </section>
+
+          <section class="advanced-data">
+            <div>
+              <h3>मुख्य योग</h3>
+              <div id="yoga-list" class="tag-list"></div>
+            </div>
+            <div>
+              <h3>वर्तमान महादशा</h3>
+              <div id="dasha-box" class="data-box"></div>
+            </div>
+          </section>
+
+          <section class="monthly-forecast">
+            <div class="section-head">
+              <h3>मासिक फलादेश</h3>
+              <p id="monthly-range"></p>
+            </div>
+            <div id="monthly-list" class="monthly-list"></div>
+          </section>
+
+          <section class="kundali-chat">
+            <div class="section-head">
+              <h3>कुंडली चैट</h3>
+              <p>ग्रह, भाव, दशा और गोचर के आधार पर उत्तर</p>
+            </div>
+            <div id="chat-messages" class="chat-messages"></div>
+            <form id="chat-form" class="chat-form">
+              <input id="chat-question" placeholder="जैसे मेरा करियर कैसा रहेगा?" autocomplete="off" />
+              <button type="submit">पूछें</button>
+            </form>
+            <div class="quick-questions">
+              <button type="button">मेरे करियर के बारे में बताइए</button>
+              <button type="button">विवाह कब और कैसा रहेगा?</button>
+              <button type="button">धन और नौकरी में क्या संकेत हैं?</button>
+              <button type="button">इस साल स्वास्थ्य कैसा रहेगा?</button>
+            </div>
+          </section>
+
+          <section>
+            <h3>ग्रह स्थिति</h3>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ग्रह</th>
+                    <th>राशि</th>
+                    <th>भाव</th>
+                    <th>डिग्री</th>
+                  </tr>
+                </thead>
+                <tbody id="planet-table"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <h3>भाव</h3>
+            <div class="house-list" id="house-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
